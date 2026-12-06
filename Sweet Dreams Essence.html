@@ -1,0 +1,608 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sweet Dreams Essence</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rosa:#ffb6d5; --rosa-claro:#ffe3f0; --rosa-fuerte:#ff7eb6; --rosa-oscuro:#d94d8f;
+  --lila:#e3d4ff; --azul:#d4ecff; --menta:#d8f6ea; --durazno:#ffe5d4; --crema:#fff8fb;
+  --texto:#6b3a55; --sombra:0 8px 24px rgba(255,126,182,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Quicksand',sans-serif;color:var(--texto);background:linear-gradient(180deg,var(--crema),var(--rosa-claro) 40%,#f3e9ff 100%);background-attachment:fixed;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Pacifico',cursive;font-weight:400;color:var(--rosa-oscuro)}
+a{color:var(--rosa-oscuro)}
+button{font-family:inherit;cursor:pointer}
+.container{max-width:1150px;margin:0 auto;padding:0 18px}
+
+/* decoración flotante */
+.floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaties span{position:absolute;bottom:-40px;font-size:22px;opacity:.55;animation:subir linear infinite}
+@keyframes subir{to{transform:translateY(-115vh) rotate(25deg)}}
+main,header,footer,section{position:relative;z-index:1}
+
+/* navegación */
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,251,.92);backdrop-filter:blur(8px);border-bottom:3px dotted var(--rosa);box-shadow:0 4px 14px rgba(255,126,182,.18)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;max-width:1150px;margin:0 auto;flex-wrap:wrap}
+.logo{font-family:'Pacifico',cursive;font-size:1.5rem;color:var(--rosa-oscuro);text-decoration:none}
+.nav ul{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+.nav ul a{text-decoration:none;font-weight:600;padding:6px 12px;border-radius:20px;transition:.2s;font-size:.95rem}
+.nav ul a:hover{background:var(--rosa);color:#fff}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.btn{border:none;border-radius:25px;padding:10px 20px;font-weight:700;font-size:.95rem;color:#fff;background:linear-gradient(135deg,var(--rosa-fuerte),#ffa3cd);box-shadow:var(--sombra);transition:.2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn:disabled{background:#ddd;box-shadow:none;cursor:not-allowed;transform:none}
+.btn.lila{background:linear-gradient(135deg,#b69bff,#d4bfff)}
+.btn.suave{background:#fff;color:var(--rosa-oscuro);border:2px solid var(--rosa)}
+.btn.rojo{background:linear-gradient(135deg,#ff6b8b,#ff9aae)}
+.btn.chico{padding:6px 12px;font-size:.82rem}
+.modo-badge{font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:20px;background:var(--azul)}
+.modo-badge.admin{background:var(--lila)}
+
+/* nubecita con la clave */
+.nube{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:3px solid var(--azul);border-radius:60px;padding:16px 34px;margin-bottom:26px;box-shadow:0 8px 24px rgba(150,190,255,.45);animation:flota 3.5s ease-in-out infinite;max-width:340px}
+.nube::before,.nube::after{content:"";position:absolute;background:#fff;border:3px solid var(--azul);border-radius:50%}
+.nube::before{width:46px;height:46px;top:-26px;left:36px;border-bottom-color:transparent;border-right-color:transparent;transform:rotate(45deg)}
+.nube::after{width:62px;height:62px;top:-34px;right:46px;border-bottom-color:transparent;border-left-color:transparent;transform:rotate(-45deg)}
+.nube>*{position:relative;z-index:2}
+.nube-titulo{font-family:'Pacifico',cursive;color:var(--rosa-oscuro);font-size:1.15rem}
+.nube b{font-size:1.9rem;letter-spacing:6px;color:#fff;background:linear-gradient(135deg,var(--rosa-fuerte),#b69bff);border-radius:16px;padding:0 18px;margin:4px 0}
+.nube small{font-size:.78rem;opacity:.85;line-height:1.3}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* hero */
+.hero{text-align:center;padding:70px 18px 60px}
+.hero .cinta{font-size:2.4rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);margin:8px 0;text-shadow:3px 3px 0 #fff}
+.hero p{max-width:620px;margin:0 auto 22px;font-size:1.1rem}
+.hero .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.chip{background:#fff;border:2px dashed var(--rosa);border-radius:25px;padding:6px 16px;font-weight:600}
+
+section.bloque{padding:55px 0}
+.titulo{text-align:center;margin-bottom:30px}
+.titulo h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.titulo p{opacity:.85}
+.tarjeta{background:#fff;border-radius:26px;padding:26px;box-shadow:var(--sombra);border:2px solid var(--rosa-claro)}
+
+/* historia */
+.historia{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.historia .arte{background:linear-gradient(135deg,var(--rosa-claro),var(--lila));border-radius:26px;min-height:260px;display:flex;align-items:center;justify-content:center;font-size:6rem;box-shadow:var(--sombra)}
+.valores{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:22px}
+.valor{background:var(--crema);border-radius:18px;padding:14px;text-align:center;border:2px dotted var(--rosa)}
+.valor b{display:block;font-size:1.6rem}
+
+/* tienda */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px;align-items:center}
+.filtros button.cat{border:2px solid var(--rosa);background:#fff;color:var(--rosa-oscuro);border-radius:22px;padding:7px 16px;font-weight:700}
+.filtros button.cat.activo{background:var(--rosa-fuerte);color:#fff}
+.filtros input{border:2px solid var(--rosa);border-radius:22px;padding:8px 16px;font-family:inherit;min-width:200px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:22px}
+.prod{background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--sombra);border:2px solid var(--rosa-claro);display:flex;flex-direction:column;transition:.25s;position:relative}
+.prod:hover{transform:translateY(-6px) rotate(-.6deg)}
+.prod img{width:100%;height:210px;object-fit:cover;background:var(--rosa-claro)}
+.prod .info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .cat-tag{align-self:flex-start;background:var(--lila);border-radius:14px;padding:2px 12px;font-size:.75rem;font-weight:700}
+.prod h3{font-size:1.15rem;line-height:1.3}
+.prod .desc{font-size:.9rem;flex:1}
+.prod .precio{font-size:1.4rem;font-weight:700;color:var(--rosa-oscuro)}
+.prod .stock{font-size:.85rem;font-weight:700}
+.stock.ok{color:#3aa56f}.stock.poco{color:#e08a1e}.stock.agotado{color:#e04b6d}
+.prod .agotado-cinta{position:absolute;top:14px;left:-34px;transform:rotate(-35deg);background:#ff6b8b;color:#fff;font-weight:700;padding:4px 40px;font-size:.8rem}
+.vacio{text-align:center;padding:40px;grid-column:1/-1}
+
+/* admin */
+#panel-admin{display:none}
+body.admin #panel-admin{display:block}
+body.admin .solo-usuario{display:none}
+.admin-box{background:linear-gradient(135deg,#f6efff,#ffeaf4);border:3px dashed #b69bff;border-radius:28px;padding:26px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{font-weight:700;font-size:.85rem;display:block;margin-bottom:3px}
+input,select,textarea{width:100%;border:2px solid var(--rosa);border-radius:14px;padding:8px 12px;font-family:inherit;color:var(--texto);background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--rosa-fuerte)}
+textarea{resize:vertical;min-height:60px}
+.tabla-wrap{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;min-width:820px}
+th{background:var(--rosa);color:#fff;padding:10px;font-size:.85rem}
+td{padding:8px;border-bottom:1px solid var(--rosa-claro);vertical-align:middle}
+td img{width:60px;height:60px;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px}
+td input[type=file]{font-size:.7rem;padding:3px;border-radius:8px}
+.mini-lista{margin-top:18px;background:#fff;border-radius:18px;padding:14px;max-height:230px;overflow:auto;font-size:.9rem}
+.mini-lista div{border-bottom:1px dotted var(--rosa);padding:6px 0}
+
+/* info negocio / contacto */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.info-grid .tarjeta h3{font-size:1.3rem;margin-bottom:8px}
+.contacto{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contacto form{display:flex;flex-direction:column;gap:12px}
+
+/* equipo */
+.equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.miembro{text-align:center;background:#fff;border-radius:26px;padding:24px 18px;box-shadow:var(--sombra);border:2px solid var(--rosa-claro)}
+.miembro .av{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.miembro:nth-child(1) .av{background:var(--rosa)}
+.miembro:nth-child(2) .av{background:var(--lila)}
+.miembro:nth-child(3) .av{background:var(--azul)}
+.miembro:nth-child(4) .av{background:var(--menta)}
+.miembro h3{font-size:1.3rem}
+.miembro .num{display:inline-block;background:var(--durazno);border-radius:14px;padding:1px 12px;font-size:.8rem;font-weight:700;margin:4px 0}
+.miembro .rol{font-weight:700;color:var(--rosa-oscuro);margin-top:6px}
+
+footer{text-align:center;padding:30px 18px;background:linear-gradient(135deg,var(--rosa),var(--lila));color:#fff;margin-top:40px;font-weight:600}
+footer .logo{color:#fff}
+
+/* carrito */
+.overlay{position:fixed;inset:0;background:rgba(107,58,85,.45);z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.abierto{display:flex}
+.modal{background:#fff;border-radius:28px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:26px;border:3px solid var(--rosa);position:relative}
+.modal .cerrar{position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.5rem;color:var(--rosa-oscuro)}
+.item-carrito{display:flex;gap:10px;align-items:center;border-bottom:1px dotted var(--rosa);padding:8px 0}
+.item-carrito img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.item-carrito .n{flex:1;font-size:.9rem;font-weight:600}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:26px;height:26px;border-radius:50%;border:none;background:var(--rosa);color:#fff;font-weight:700}
+.total{font-size:1.3rem;font-weight:700;text-align:right;margin:12px 0}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--rosa-oscuro);color:#fff;padding:12px 24px;border-radius:25px;font-weight:700;z-index:200;transition:.35s;opacity:0;box-shadow:var(--sombra)}
+#toast.ver{transform:translateX(-50%) translateY(0);opacity:1}
+
+@media(max-width:760px){
+  .historia,.contacto{grid-template-columns:1fr}
+  .nav ul{display:none}
+}
+</style>
+
+
+
+<div class="floaties" id="floaties"></div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#inicio">🌸 Sweet Dreams</a>
+    <ul>
+      <li><a href="#historia">Quiénes somos</a></li>
+      <li><a href="#tienda">Tienda</a></li>
+      <li><a href="#info">Información</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#equipo">Nuestro equipo</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="modo-badge" id="badge">👤 Modo usuario</span>
+      <button class="btn lila chico" id="btnModo">🔐 Administrador</button>
+      <button class="btn chico solo-usuario" id="btnCarrito">🛍️ Carrito (<span id="cantCarrito">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- INICIO -->
+<section class="hero" id="inicio">
+  <div class="nube" title="Clave para el profesor">
+    <span class="nube-titulo">☁️ Para el profe 💕</span>
+    <span>Clave de administrador:</span>
+    <b id="claveNube">1234</b>
+    <small>Pulsa “🔐 Administrador” arriba para agregar, editar o eliminar productos.</small>
+  </div>
+  <div class="cinta">🎀</div>
+  <h1>Sweet Dreams Essence</h1>
+  <p>Perfumes, body mists, cremas, body wash, scrubs y todo lo que huele a sueño rosa ✨ Tu esencia, tu estilo, tu magia.</p>
+  <a href="#tienda" class="btn">Ver productos 💖</a>
+  <div class="chips">
+    <span class="chip">🌷 Aromas florales</span>
+    <span class="chip">🍓 Frutales y dulces</span>
+    <span class="chip">🧁 Vainilla y gourmand</span>
+    <span class="chip">💕 Hecho con amor</span>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section class="bloque" id="historia">
+  <div class="container">
+    <div class="titulo"><h2>Quiénes somos 🌸</h2><p>Nuestra historia</p></div>
+    <div class="historia">
+      <div class="tarjeta">
+        <h3>Todo empezó con un frasquito de perfume ✨</h3>
+        <p style="margin-top:8px">Sweet Dreams Essence nació de un sueño de cuatro amigas a quienes les encantan los aromas: esos que te hacen sonreír, recordar momentos bonitos y sentirte la protagonista de tu propia película rosa. Empezamos mezclando ideas, probando fragancias y soñando con una tienda donde cada niña y cada mujer encontrara su esencia favorita.</p>
+        <p style="margin-top:8px">Hoy ofrecemos perfumes, body mists, cremas, body wash, scrubs y más productos de cuidado personal con aromas suaves, dulces y delicados. Creemos que oler bien es una forma de quererse a una misma. 💕</p>
+      </div>
+      <div class="arte">🧴🌷💐</div>
+    </div>
+    <div class="valores">
+      <div class="valor"><b>🎯</b><strong>Misión</strong><br>Hacer que cada persona se sienta especial con aromas que cuidan y enamoran.</div>
+      <div class="valor"><b>🔭</b><strong>Visión</strong><br>Ser la tienda de esencias favorita de las chicas que aman lo dulce y lo bonito.</div>
+      <div class="valor"><b>💗</b><strong>Valores</strong><br>Cariño, creatividad, calidad y amistad.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIENDA -->
+<section class="bloque" id="tienda">
+  <div class="container">
+    <div class="titulo"><h2>Tienda en línea 🛍️</h2><p>Descripción, precio y cantidad disponible de cada producto</p></div>
+    <div class="filtros" id="filtros"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- PANEL ADMIN -->
+<section class="bloque" id="panel-admin">
+  <div class="container">
+    <div class="titulo"><h2>Panel de administrador 🔐</h2><p>Agrega, edita o elimina productos, precios, imágenes y cantidades</p></div>
+    <div class="admin-box">
+      <h3 style="margin-bottom:12px">➕ Agregar producto nuevo</h3>
+      <form id="formNuevo">
+        <div class="form-grid">
+          <div><label>Nombre</label><input id="nNombre" required placeholder="Ej: Body Mist Fresa"></div>
+          <div><label>Categoría</label><select id="nCat"></select></div>
+          <div><label>Precio (RD$)</label><input id="nPrecio" type="number" min="0" step="0.01" required></div>
+          <div><label>Cantidad disponible</label><input id="nCant" type="number" min="0" step="1" required></div>
+          <div><label>Imagen (archivo)</label><input id="nImg" type="file" accept="image/*"></div>
+          <div><label>o URL de imagen</label><input id="nUrl" type="url" placeholder="https://..."></div>
+        </div>
+        <div style="margin-top:12px"><label>Descripción</label><textarea id="nDesc" required placeholder="Cuenta cómo huele y para qué sirve..."></textarea></div>
+        <button class="btn" style="margin-top:14px" type="submit">Agregar producto 💖</button>
+      </form>
+
+      <h3 style="margin:26px 0 4px">✏️ Productos existentes</h3>
+      <p style="font-size:.88rem">Los cambios se guardan automáticamente al modificar un campo.</p>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Imagen</th><th>Nombre</th><th>Categoría</th><th>Descripción</th><th>Precio RD$</th><th>Cantidad</th><th>Eliminar</th></tr></thead>
+          <tbody id="tbodyAdmin"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn suave chico" id="btnReset">↩️ Restaurar productos de ejemplo</button>
+        <button class="btn suave chico" id="btnSalirAdmin">🚪 Salir del modo administrador</button>
+      </div>
+
+      <h3 style="margin:26px 0 4px">📦 Pedidos recibidos</h3>
+      <div class="mini-lista" id="listaPedidos"></div>
+      <h3 style="margin:26px 0 4px">💌 Mensajes de clientes</h3>
+      <div class="mini-lista" id="listaMensajes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO NEGOCIO -->
+<section class="bloque" id="info">
+  <div class="container">
+    <div class="titulo"><h2>Información del negocio 💼</h2><p>Todo lo que necesitas saber</p></div>
+    <div class="info-grid">
+      <div class="tarjeta"><h3>🕐 Horario</h3>Lunes a viernes: 9:00 a.m. – 6:00 p.m.<br>Sábados: 10:00 a.m. – 4:00 p.m.<br>Domingos: pedidos en línea solamente.</div>
+      <div class="tarjeta"><h3>📍 Ubicación</h3>Sweet Dreams Essence<br>Calle Las Rosas #28 (ejemplo)<br>República Dominicana</div>
+      <div class="tarjeta"><h3>💳 Formas de pago</h3>Efectivo<br>Transferencia bancaria<br>Tarjeta de crédito / débito<br>Pago contra entrega</div>
+      <div class="tarjeta"><h3>🚚 Envíos</h3>Entregas a domicilio en 24 a 72 horas.<br>Retiro en tienda sin costo.<br>Envíos a todo el país.</div>
+      <div class="tarjeta"><h3>🌿 Nuestros productos</h3>Perfumes · Body mists · Cremas corporales · Body wash · Scrubs · Brillos corporales · Aceites · Velas aromáticas y más.</div>
+      <div class="tarjeta"><h3>💝 Políticas</h3>Cambios dentro de los 7 días con el producto sin abrir. Los productos agotados se reponen cada semana.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="bloque" id="contacto">
+  <div class="container">
+    <div class="titulo"><h2>Contáctanos 💌</h2><p>¡Nos encanta leerte!</p></div>
+    <div class="contacto">
+      <div class="tarjeta">
+        <h3>Escríbenos</h3>
+        <form id="formContacto">
+          <div><label>Tu nombre</label><input id="cNombre" required></div>
+          <div><label>Correo o teléfono</label><input id="cCorreo" required></div>
+          <div><label>Mensaje</label><textarea id="cMsg" required></textarea></div>
+          <button class="btn" type="submit">Enviar mensaje 💖</button>
+        </form>
+      </div>
+      <div class="tarjeta">
+        <h3>Encuéntranos</h3>
+        <p style="margin-top:8px">📱 WhatsApp: (809) 000-0000<br>
+        📧 hola@sweetdreamsessence.com<br>
+        📸 Instagram: @sweetdreams.essence<br>
+        🎵 TikTok: @sweetdreams.essence</p>
+        <p style="margin-top:14px;background:var(--rosa-claro);border-radius:16px;padding:12px">✨ Responde a tus mensajes en menos de 24 horas. ¡Gracias por soñar con nosotras!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="bloque" id="equipo">
+  <div class="container">
+    <div class="titulo"><h2>Nuestro equipo 🎀</h2><p>Sweet Dreams Essence · las 4 creadoras de esta página</p></div>
+    <div class="equipo">
+      <div class="miembro"><div class="av">🎨</div><h3>Lia Roman</h3><span class="num">#28</span>
+        <div class="rol">Diseño y creatividad</div><p>Encargada de la identidad visual y la organización del diseño de la página.</p></div>
+      <div class="miembro"><div class="av">🧴</div><h3>Lina Cabrera</h3><span class="num">#3</span>
+        <div class="rol">Productos y precios</div><p>Responsable de seleccionar los productos y organizar el catálogo.</p></div>
+      <div class="miembro"><div class="av">💻</div><h3>Sophia Mejia</h3><span class="num">#17</span>
+        <div class="rol">Programación con IA</div><p>Encargada de generar, revisar y ajustar el código HTML con ayuda de la inteligencia artificial.</p></div>
+      <div class="miembro"><div class="av">✅</div><h3>Alanna Marte</h3><span class="num">#16</span>
+        <div class="rol">Contenido y pruebas</div><p>Responsable de revisar la información, comprobar las funciones y ayudar a corregir errores.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#inicio">🌸 Sweet Dreams Essence</a><br>
+  Hecho con 💖 por Lia, Lina, Sophia y Alanna · © 2026
+</footer>
+
+<!-- CARRITO -->
+<div class="overlay" id="ovCarrito">
+  <div class="modal">
+    <button class="cerrar" onclick="cerrar('ovCarrito')">✖</button>
+    <h3 style="margin-bottom:10px">Tu carrito 🛍️</h3>
+    <div id="itemsCarrito"></div>
+    <div class="total" id="totalCarrito"></div>
+    <form id="formPedido">
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div><label>Tu nombre</label><input id="pNombre" required></div>
+        <div><label>Teléfono</label><input id="pTel" required></div>
+        <div><label>Dirección de entrega</label><input id="pDir" required></div>
+      </div>
+      <button class="btn" style="margin-top:14px;width:100%" type="submit">Confirmar pedido 💖</button>
+    </form>
+  </div>
+</div>
+
+<!-- LOGIN ADMIN -->
+<div class="overlay" id="ovLogin">
+  <div class="modal" style="max-width:380px;text-align:center">
+    <button class="cerrar" onclick="cerrar('ovLogin')">✖</button>
+    <h3>Modo administrador 🔐</h3>
+    <p style="margin:8px 0 12px">Escribe la clave para administrar la tienda.</p>
+    <form id="formLogin">
+      <input type="password" id="clave" placeholder="Clave" required>
+      <button class="btn" style="margin-top:12px;width:100%" type="submit">Entrar</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ========= CONFIGURACIÓN ========= */
+const CLAVE_ADMIN = "1234";           // 👈 cambia aquí la clave del administrador
+const CATEGORIAS = ["Perfumes","Body Mist","Cremas","Body Wash","Scrubs","Otros"];
+const EMOJI = {"Perfumes":"🌸","Body Mist":"💨","Cremas":"🧴","Body Wash":"🫧","Scrubs":"🍓","Otros":"🕯️"};
+const K_PROD="sde_productos", K_PED="sde_pedidos", K_MSG="sde_mensajes";
+
+/* ========= UTILIDADES ========= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => "RD$ " + Number(n).toLocaleString('es-DO',{minimumFractionDigits:2,maximumFractionDigits:2});
+function leer(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function guardar(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast("⚠️ No se pudo guardar (imagen muy grande o almacenamiento lleno)")}}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('ver');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('ver'),2400)}
+function abrir(id){$(id).classList.add('abierto')}
+function cerrar(id){$(id).classList.remove('abierto')}
+function placeholder(cat,i){
+  const pares=[["#ffd1e8","#ffa6cf"],["#e3d4ff","#c3a9ff"],["#d4ecff","#a9d6ff"],["#d8f6ea","#a9e8cf"],["#ffe5d4","#ffc3a1"]];
+  const [a,b]=pares[(i||0)%pares.length];
+  const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs><rect width='400' height='400' fill='url(#g)'/><text x='200' y='235' font-size='150' text-anchor='middle'>${EMOJI[cat]||'🌸'}</text><text x='60' y='80' font-size='36'>✨</text><text x='320' y='350' font-size='36'>💖</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
+/* ========= DATOS ========= */
+function ejemplo(){
+  const base=[
+    ["Perfume Rosa Dulce","Perfumes","Fragancia floral con notas de rosa, peonía y un toque de vainilla. Dura todo el día. 50 ml.",1450,15],
+    ["Perfume Cloud Vainilla","Perfumes","Aroma gourmand de vainilla cremosa y algodón de azúcar. 50 ml.",1590,12],
+    ["Perfume Cherry Blossom","Perfumes","Flor de cerezo, jazmín y almizcle blanco. Suave y delicado. 30 ml.",1250,3],
+    ["Body Mist Fresa Cupcake","Body Mist","Bruma corporal con aroma a fresas y glaseado dulce. 236 ml.",650,25],
+    ["Body Mist Peach Cream","Body Mist","Durazno jugoso con crema suave. Ligero y fresco. 236 ml.",650,20],
+    ["Crema Corporal Algodón de Azúcar","Cremas","Hidrata por 24 horas con manteca de karité. Piel suave y perfumada. 200 ml.",520,18],
+    ["Crema de Manos Peonía","Cremas","Crema ligera de rápida absorción con aroma a peonías. 75 ml.",290,30],
+    ["Body Wash Pétalos Rosados","Body Wash","Gel de baño espumoso con extracto de rosa. Limpia sin resecar. 300 ml.",450,22],
+    ["Body Wash Coco Vainilla","Body Wash","Espuma cremosa con aroma tropical a coco y vainilla. 300 ml.",450,0],
+    ["Scrub de Azúcar Fresa","Scrubs","Exfoliante de azúcar con aceite de almendras para una piel lisa y brillante. 250 g.",580,14],
+    ["Brillo Corporal Shimmer Rosa","Otros","Loción con destellos rosados para lucir radiante. 100 ml.",390,10],
+    ["Vela Aromática Dulces Sueños","Otros","Vela de soya en frasco rosa con aroma a vainilla y flores. 40 h de duración.",620,8]
+  ];
+  return base.map((p,i)=>({id:Date.now()+i,nombre:p[0],cat:p[1],desc:p[2],precio:p[3],cant:p[4],img:placeholder(p[1],i)}));
+}
+let productos = leer(K_PROD,null); if(!productos){productos=ejemplo();guardar(K_PROD,productos)}
+let carrito = {};   // id -> cantidad
+let filtroCat = "Todos", busqueda = "";
+const ss={
+  get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},
+  del(k){try{sessionStorage.removeItem(k)}catch(e){}}
+};
+let esAdmin = ss.get("sde_admin")==="1";
+
+/* ========= TIENDA ========= */
+function renderFiltros(){
+  const cats=["Todos",...CATEGORIAS];
+  $('filtros').innerHTML = cats.map(c=>`<button class="cat ${c===filtroCat?'activo':''}" data-c="${c}">${c==='Todos'?'🌈':EMOJI[c]} ${c}</button>`).join("")
+    + `<input id="buscar" placeholder="🔎 Buscar producto..." value="${esc(busqueda)}">`;
+  document.querySelectorAll('#filtros .cat').forEach(b=>b.onclick=()=>{filtroCat=b.dataset.c;renderFiltros();renderGrid()});
+  $('buscar').oninput=e=>{busqueda=e.target.value;renderGrid()};
+  $('buscar').onfocus=e=>{const v=e.target.value;e.target.value='';e.target.value=v};
+}
+function renderGrid(){
+  const q=busqueda.toLowerCase();
+  const lista=productos.filter(p=>(filtroCat==="Todos"||p.cat===filtroCat)&&(p.nombre+p.desc).toLowerCase().includes(q));
+  if(!lista.length){$('grid').innerHTML='<div class="vacio tarjeta">No encontramos productos 🥺</div>';return}
+  $('grid').innerHTML=lista.map(p=>{
+    const st=p.cant<=0?['agotado','Agotado']:p.cant<=5?['poco','¡Quedan solo '+p.cant+'!']:['ok','Disponibles: '+p.cant];
+    return `<article class="prod">
+      ${p.cant<=0?'<div class="agotado-cinta">AGOTADO</div>':''}
+      <img src="${esc(p.img)}" alt="${esc(p.nombre)}" onerror="this.src='${placeholder(p.cat,1)}'">
+      <div class="info">
+        <span class="cat-tag">${EMOJI[p.cat]||'🌸'} ${esc(p.cat)}</span>
+        <h3>${esc(p.nombre)}</h3>
+        <p class="desc">${esc(p.desc)}</p>
+        <div class="precio">${money(p.precio)}</div>
+        <div class="stock ${st[0]}">📦 ${st[1]}</div>
+        <button class="btn solo-usuario" ${p.cant<=0?'disabled':''} onclick="agregar(${p.id})">Agregar al carrito 🛒</button>
+      </div></article>`}).join("");
+}
+
+/* ========= CARRITO ========= */
+function agregar(id){
+  const p=productos.find(x=>x.id===id); if(!p)return;
+  const actual=carrito[id]||0;
+  if(actual>=p.cant){toast("Solo hay "+p.cant+" disponibles 💔");return}
+  carrito[id]=actual+1; renderCarrito(); toast("Agregado 💖 "+p.nombre);
+}
+function cambiarCant(id,d){
+  const p=productos.find(x=>x.id===id); if(!p){delete carrito[id];renderCarrito();return}
+  const n=(carrito[id]||0)+d;
+  if(n<=0)delete carrito[id]; else if(n>p.cant){toast("No hay más existencias 💔");return} else carrito[id]=n;
+  renderCarrito();
+}
+function renderCarrito(){
+  const ids=Object.keys(carrito).map(Number).filter(id=>productos.some(p=>p.id===id));
+  $('cantCarrito').textContent=ids.reduce((s,id)=>s+carrito[id],0);
+  if(!ids.length){$('itemsCarrito').innerHTML='<p style="text-align:center;padding:16px">Tu carrito está vacío 🥺</p>';$('totalCarrito').textContent='';$('formPedido').style.display='none';return}
+  $('formPedido').style.display='block';
+  let total=0;
+  $('itemsCarrito').innerHTML=ids.map(id=>{
+    const p=productos.find(x=>x.id===id); const sub=p.precio*carrito[id]; total+=sub;
+    return `<div class="item-carrito"><img src="${esc(p.img)}" alt=""><div class="n">${esc(p.nombre)}<br><small>${money(p.precio)}</small></div>
+      <div class="qty"><button onclick="cambiarCant(${id},-1)">−</button><b>${carrito[id]}</b><button onclick="cambiarCant(${id},1)">+</button></div>
+      <b>${money(sub)}</b></div>`}).join("");
+  $('totalCarrito').textContent="Total: "+money(total);
+}
+$('btnCarrito').onclick=()=>{renderCarrito();abrir('ovCarrito')};
+$('formPedido').onsubmit=e=>{
+  e.preventDefault();
+  const ids=Object.keys(carrito).map(Number); if(!ids.length)return;
+  const items=[];let total=0;
+  for(const id of ids){
+    const p=productos.find(x=>x.id===id); if(!p)continue;
+    if(carrito[id]>p.cant){toast("Ya no hay suficiente de "+p.nombre);return}
+    items.push({nombre:p.nombre,cant:carrito[id],precio:p.precio}); total+=p.precio*carrito[id];
+  }
+  items.forEach(it=>{const p=productos.find(x=>x.nombre===it.nombre);p.cant-=it.cant});
+  guardar(K_PROD,productos);
+  const peds=leer(K_PED,[]);
+  peds.unshift({fecha:new Date().toLocaleString('es-DO'),cliente:$('pNombre').value,tel:$('pTel').value,dir:$('pDir').value,items,total});
+  guardar(K_PED,peds);
+  carrito={}; e.target.reset(); renderCarrito(); cerrar('ovCarrito'); renderTodo();
+  toast("¡Pedido confirmado! Gracias 💖");
+};
+
+/* ========= MODO ADMIN ========= */
+function aplicarModo(){
+  document.body.classList.toggle('admin',esAdmin);
+  $('badge').textContent=esAdmin?'🔐 Modo administrador':'👤 Modo usuario';
+  $('badge').classList.toggle('admin',esAdmin);
+  $('btnModo').textContent=esAdmin?'👤 Ir a modo usuario':'🔐 Administrador';
+  if(esAdmin)renderAdmin();
+}
+$('btnModo').onclick=()=>{
+  if(esAdmin){esAdmin=false;ss.del("sde_admin");aplicarModo();toast("Modo usuario 👤");}
+  else{$('clave').value='';abrir('ovLogin');$('clave').focus()}
+};
+$('btnSalirAdmin').onclick=()=>{$('btnModo').click();window.scrollTo({top:0,behavior:'smooth'})};
+$('formLogin').onsubmit=e=>{
+  e.preventDefault();
+  if($('clave').value.trim()===CLAVE_ADMIN){esAdmin=true;ss.set("sde_admin","1");cerrar('ovLogin');aplicarModo();toast("Bienvenida, administradora 💖");document.getElementById('panel-admin').scrollIntoView({behavior:'smooth'})}
+  else toast("Clave incorrecta 🙈");
+};
+$('claveNube').textContent=CLAVE_ADMIN;
+$('nCat').innerHTML=CATEGORIAS.map(c=>`<option>${c}</option>`).join("");
+
+function redimensionar(file){
+  return new Promise((res,rej)=>{
+    const r=new FileReader();
+    r.onerror=rej;
+    r.onload=()=>{const im=new Image();im.onerror=rej;
+      im.onload=()=>{const m=480,s=Math.min(1,m/Math.max(im.width,im.height));
+        const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};
+      im.src=r.result};
+    r.readAsDataURL(file);
+  });
+}
+$('formNuevo').onsubmit=async e=>{
+  e.preventDefault();
+  let img=$('nUrl').value.trim();
+  const f=$('nImg').files[0];
+  try{ if(f) img=await redimensionar(f); }catch(err){toast("No se pudo leer la imagen");return}
+  if(!img) img=placeholder($('nCat').value,productos.length);
+  productos.push({id:Date.now(),nombre:$('nNombre').value.trim(),cat:$('nCat').value,desc:$('nDesc').value.trim(),
+    precio:parseFloat($('nPrecio').value)||0,cant:parseInt($('nCant').value)||0,img});
+  guardar(K_PROD,productos); e.target.reset(); renderTodo(); toast("Producto agregado ✨");
+};
+function renderAdmin(){
+  $('tbodyAdmin').innerHTML=productos.map(p=>`<tr>
+    <td><img src="${esc(p.img)}" alt=""><input type="file" accept="image/*" onchange="cambiarImg(${p.id},this)"></td>
+    <td><input value="${esc(p.nombre)}" onchange="editar(${p.id},'nombre',this.value)"></td>
+    <td><select onchange="editar(${p.id},'cat',this.value)">${CATEGORIAS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join("")}</select></td>
+    <td><textarea onchange="editar(${p.id},'desc',this.value)">${esc(p.desc)}</textarea></td>
+    <td><input type="number" min="0" step="0.01" value="${p.precio}" onchange="editar(${p.id},'precio',parseFloat(this.value)||0)"></td>
+    <td><input type="number" min="0" step="1" value="${p.cant}" onchange="editar(${p.id},'cant',parseInt(this.value)||0)"></td>
+    <td><button type="button" class="btn rojo chico" onclick="eliminar(${p.id},this)">🗑️</button></td></tr>`).join("");
+  const peds=leer(K_PED,[]);
+  $('listaPedidos').innerHTML=peds.length?peds.map(o=>`<div><b>${esc(o.cliente)}</b> · ${esc(o.tel)} · ${esc(o.fecha)}<br>📍 ${esc(o.dir)}<br>${o.items.map(i=>esc(i.nombre)+' x'+i.cant).join(', ')}<br><b>${money(o.total)}</b></div>`).join(""):"Aún no hay pedidos.";
+  const msgs=leer(K_MSG,[]);
+  $('listaMensajes').innerHTML=msgs.length?msgs.map(m=>`<div><b>${esc(m.nombre)}</b> (${esc(m.contacto)}) · ${esc(m.fecha)}<br>${esc(m.msg)}</div>`).join(""):"Aún no hay mensajes.";
+}
+function editar(id,campo,valor){
+  const p=productos.find(x=>x.id===id); if(!p)return;
+  p[campo]=valor; guardar(K_PROD,productos); renderGrid(); toast("Cambio guardado ✅");
+}
+async function cambiarImg(id,input){
+  const f=input.files[0]; if(!f)return;
+  try{const img=await redimensionar(f);editar(id,'img',img);renderAdmin()}catch(e){toast("No se pudo leer la imagen")}
+}
+/* Confirmación con doble clic (no usa confirm(), que algunos visores bloquean) */
+let pendiente=null, pendTimer=null;
+function eliminar(id,btn){
+  const p=productos.find(x=>x.id===id); if(!p)return;
+  if(pendiente!==id){
+    pendiente=id; btn.textContent="¿Seguro? ✔"; toast("Pulsa otra vez para eliminar “"+p.nombre+"”");
+    clearTimeout(pendTimer); pendTimer=setTimeout(()=>{pendiente=null;btn.textContent="🗑️"},3500); return;
+  }
+  clearTimeout(pendTimer); pendiente=null;
+  productos=productos.filter(x=>x.id!==id); delete carrito[id];
+  guardar(K_PROD,productos); renderTodo(); toast("Producto eliminado 🗑️");
+}
+let resetPend=false, resetTimer=null;
+$('btnReset').onclick=()=>{
+  const b=$('btnReset');
+  if(!resetPend){
+    resetPend=true; b.textContent="¿Seguro? Pulsa otra vez ✔";
+    resetTimer=setTimeout(()=>{resetPend=false;b.textContent="↩️ Restaurar productos de ejemplo"},3500); return;
+  }
+  clearTimeout(resetTimer); resetPend=false; b.textContent="↩️ Restaurar productos de ejemplo";
+  productos=ejemplo(); carrito={}; guardar(K_PROD,productos); renderTodo(); toast("Productos restaurados ✨");
+};
+
+/* ========= CONTACTO ========= */
+$('formContacto').onsubmit=e=>{
+  e.preventDefault();
+  const m=leer(K_MSG,[]);
+  m.unshift({nombre:$('cNombre').value,contacto:$('cCorreo').value,msg:$('cMsg').value,fecha:new Date().toLocaleString('es-DO')});
+  guardar(K_MSG,m); e.target.reset(); toast("¡Mensaje enviado! Te responderemos pronto 💌"); if(esAdmin)renderAdmin();
+};
+
+/* ========= INICIO ========= */
+function renderTodo(){renderFiltros();renderGrid();renderCarrito();if(esAdmin)renderAdmin()}
+(function floaties(){
+  const e=["🌸","💖","✨","🎀","🌷","💕","🫧"],box=$('floaties');
+  for(let i=0;i<16;i++){const s=document.createElement('span');s.textContent=e[i%e.length];
+    s.style.left=Math.random()*100+'%';s.style.animationDuration=(12+Math.random()*16)+'s';
+    s.style.animationDelay=(-Math.random()*20)+'s';s.style.fontSize=(16+Math.random()*18)+'px';box.appendChild(s)}
+})();
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('abierto')}));
+/* Formularios a prueba de visores que bloquean el envío (submit):
+   el botón y la tecla Enter ejecutan la acción directamente. */
+function conectar(form,fn){
+  const btn=form.querySelector('button[type=submit]');
+  btn.type='button';
+  form.addEventListener('submit',e=>e.preventDefault());
+  const run=()=>{
+    if(form.checkValidity&&!form.checkValidity()){ if(form.reportValidity)form.reportValidity(); return }
+    fn({preventDefault(){},target:form});
+  };
+  btn.addEventListener('click',run);
+  form.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();run()} });
+}
+['formLogin','formNuevo','formPedido','formContacto'].forEach(id=>{const f=$(id);conectar(f,f.onsubmit)});
+renderTodo(); aplicarModo();
+</script>
+
+</body></html>
